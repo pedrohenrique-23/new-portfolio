@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex" />
+  <title>Redirecionando…</title>
+  <script>
+    (function () {
+      var map = { 'meu-caderno': 'mindora', 'mercantil-app': 'mercatto', 'cine-react': 'cine-react', 'dev-burguer': 'dev-burguer' };
+      var id = new URLSearchParams(location.search).get('id');
+      var base = location.pathname.replace(/projeto\.html$/, '');
+      location.replace(base + (map[id] ? 'projetos/' + map[id] + '/' : '#projetos'));
+    })();
+  </script>
+</head>
+<body><a href="./">Ir para o portfólio</a></body>
+</html>
