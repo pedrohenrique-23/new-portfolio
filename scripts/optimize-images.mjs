@@ -35,7 +35,13 @@ const jobs = [
   [`${M}/caderno-digital-register.png`, 'mindora-cadastro'],
 ];
 
+// Lojas Shopify: só aparecem em cards, então 1200px basta
+for (const name of ['mari-maria', 'hurley', 'hang-loose', 'iron-studios', 'bandai', 'njr-eyewear', 'montecristo', 'scarf-me', 'volcom', 'rusty']) {
+  jobs.push([`${C}/loja-${name}.png`, `../stores/${name}`, 1200]);
+}
+
 await mkdir(OUT, { recursive: true });
+await mkdir('src/assets/stores', { recursive: true });
 let total = 0;
 for (const [src, name, width = 1600] of jobs) {
   if (!existsSync(src)) { console.warn('ausente', src); continue; }

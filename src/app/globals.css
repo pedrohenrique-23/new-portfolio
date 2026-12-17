@@ -320,7 +320,7 @@ h3 {
 
 .navbar {
   display: flex;
-  gap: 2.2rem;
+  gap: clamp(1.2rem, 2.4vw, 2.2rem);
   font-size: 0.78rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -809,6 +809,180 @@ h3 {
   position: absolute;
   inset: 0;
   z-index: 1;
+}
+
+/* ==========================================================================
+   Lojas Shopify
+   ========================================================================== */
+.stores-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.stores-heading .section-heading {
+  margin-bottom: 0;
+}
+
+.stores-intro {
+  max-width: 30rem;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.store-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.store-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  transition: transform 0.35s var(--ease), border-color 0.35s;
+}
+
+.store-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent-text) 50%, var(--line));
+}
+
+.store-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.store-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.6s var(--ease);
+}
+
+.store-card:hover .store-media img {
+  transform: scale(1.05);
+}
+
+.store-index {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(16, 17, 19, 0.78);
+  color: #f4f2ee;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.store-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.store-body h3 {
+  font-size: 1.05rem;
+}
+
+.store-body > p {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.store-contributions {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.store-contributions li::before {
+  content: '✳ ';
+  color: var(--accent-text);
+}
+
+.store-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 0.9rem;
+}
+
+.store-platform {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.store-case {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.store-case:hover {
+  color: var(--text);
+  border-color: var(--text);
+}
+
+.store-visit {
+  color: var(--subtle);
+  transition: color 0.2s;
+}
+
+.store-card:hover .store-visit {
+  color: var(--accent-text);
+}
+
+.stores-note {
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  color: var(--subtle);
+}
+
+/* 5 e 2 colunas fecham as 10 lojas sem sobrar card sozinho */
+@media (max-width: 1200px) {
+  .store-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .stores-heading {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .store-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ==========================================================================

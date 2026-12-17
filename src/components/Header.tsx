@@ -10,6 +10,7 @@ import { Icon } from './Icon';
 
 const links = [
   { href: '/#sobre', label: 'Sobre' },
+  { href: '/#lojas', label: 'Lojas Shopify' },
   { href: '/#projetos', label: 'Projetos' },
   { href: '/#trajetoria', label: 'Trajetória' },
   { href: '/#contato', label: 'Contato' },

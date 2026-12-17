@@ -32,7 +32,51 @@ const shots = [
   ['devburguer-home', 'https://dev-burguer-pedrosilva.vercel.app/', desktop],
   ['devburguer-cardapio', 'https://dev-burguer-pedrosilva.vercel.app/', desktop, 700],
   ['mercatto-home', 'https://mercantil-app.vercel.app/', desktop],
+  // Lojas Shopify (prints da home pública)
+  ['loja-mari-maria', 'https://www.marimariamakeup.com/', desktop],
+  ['loja-hurley', 'https://hurley.com.br/', desktop],
+  ['loja-hang-loose', 'https://hangloose.com.br/', desktop],
+  ['loja-iron-studios', 'https://ironstudios.com.br/', desktop],
+  ['loja-bandai', 'https://bandaibrasil.com.br/', desktop],
+  ['loja-njr-eyewear', 'https://njreyewear.com/', desktop],
+  ['loja-montecristo', 'https://montecristo.com.br/', desktop],
+  ['loja-scarf-me', 'https://scarfme.com.br/', desktop],
+  ['loja-volcom', 'https://volcom.com.br/', desktop],
+  ['loja-rusty', 'https://rusty.com.br/', desktop],
 ];
+
+// Fecha pop-ups antes do print. Em avisos de cookies, escolhe sempre recusar.
+async function dismissPopups(page) {
+  await page.keyboard.press('Escape').catch(() => {});
+  // getByRole também alcança shadow DOM; recusa cookies e notificações
+  for (const name of [/^recusar( todos)?$/i, /^rejeitar( opcionais| todos)?$/i, /^agora não$/i, /^depois$/i, /^não,? obrigad[oa]$/i]) {
+    const button = page.getByRole('button', { name }).first();
+    if (await button.isVisible().catch(() => false)) await button.click({ timeout: 1500 }).catch(() => {});
+  }
+  await page.evaluate(() => {
+    const reject = /^(recusar|rejeitar|rejeitar opcionais|recusar todos|rejeitar todos|reject all|decline)$/i;
+    document.querySelectorAll('button, a, [role="button"]').forEach((el) => {
+      if (reject.test((el.textContent || '').trim())) el.click();
+    });
+    // remove camadas fixas grandes (modais, gavetas, roletas de desconto)
+    document.querySelectorAll('body *').forEach((el) => {
+      const s = getComputedStyle(el);
+      if (s.position !== 'fixed') return;
+      const r = el.getBoundingClientRect();
+      const big = r.width > innerWidth * 0.25 && r.height > innerHeight * 0.25;
+      const isHeader = r.top <= 0 && r.height < 200;
+      if (big && !isHeader) el.remove();
+    });
+    // remove avisos de cookie fixos no rodapé
+    document.querySelectorAll('[class*="cookie" i], [id*="cookie" i], [class*="consent" i], [id*="consent" i], [class*="lgpd" i]').forEach((el) => {
+      if (getComputedStyle(el).position === 'fixed') el.remove();
+    });
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    window.scrollTo(0, 0);
+  }).catch(() => {});
+  await page.waitForTimeout(800);
+}
 
 const only = process.argv.slice(2);
 await mkdir(OUT, { recursive: true });
@@ -42,13 +86,18 @@ for (const [name, url, viewport, scrollY] of shots) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: viewport === mobile ? 2 : 1.5, reducedMotion: 'no-preference' });
   const page = await context.newPage();
   try {
-    await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
+    // algumas lojas nunca ficam ociosas (rastreamento constante): cai para "load"
+    await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 }).catch(() => page.waitForLoadState('load'));
     await page.waitForTimeout(1800);
     if (scrollY) {
       // rola em passos para disparar animações de entrada
       for (let y = 0; y <= scrollY; y += 300) { await page.evaluate((v) => window.scrollTo(0, v), y); await page.waitForTimeout(120); }
       await page.evaluate((v) => window.scrollTo(0, v), scrollY);
       await page.waitForTimeout(1800);
+    }
+    if (name.startsWith('loja-')) {
+      await page.waitForTimeout(2500); // pop-ups costumam aparecer com atraso
+      await dismissPopups(page);
     }
     await page.screenshot({ path: `${OUT}/${name}.png` });
     console.log('ok', name);

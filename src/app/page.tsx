@@ -2,9 +2,11 @@ import Image from 'next/image';
 
 import { Icon } from '@/components/Icon';
 import { Projects } from '@/components/Projects';
+import { Stores } from '@/components/Stores';
 import portrait from '@/assets/profile.webp';
 import { experience, profile, stack } from '@/content/profile';
 import { projects } from '@/content/projects';
+import { stores } from '@/content/stores';
 import { asset } from '@/lib/site';
 
 const pad = (value: number) => String(value).padStart(2, '0');
@@ -59,16 +61,16 @@ export default function Home() {
         </div>
         <dl className="hero-proof">
           <div>
+            <dt>{pad(stores.length)}</dt>
+            <dd>Lojas Shopify em que trabalhei</dd>
+          </div>
+          <div>
             <dt>{pad(projects.length)}</dt>
-            <dd>Projetos publicados</dd>
+            <dd>Projetos pessoais publicados</dd>
           </div>
           <div>
             <dt>03</dt>
             <dd>Formações em tecnologia</dd>
-          </div>
-          <div>
-            <dt>01</dt>
-            <dd>Estágio em agência Shopify</dd>
           </div>
         </dl>
       </section>
@@ -101,12 +103,14 @@ export default function Home() {
         </div>
       </section>
 
+      <Stores />
+
       <Projects />
 
-      <section className="section section-soft" id="trajetoria" aria-labelledby="trajetoria-titulo">
+      <section className="section" id="trajetoria" aria-labelledby="trajetoria-titulo">
         <div className="split">
           <div className="section-heading reveal">
-            <p className="eyebrow">03 / Trajetória</p>
+            <p className="eyebrow">04 / Trajetória</p>
             <h2 id="trajetoria-titulo">
               Experiência
               <br />
@@ -128,9 +132,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" id="stack" aria-labelledby="stack-titulo">
+      <section className="section section-soft" id="stack" aria-labelledby="stack-titulo">
         <div className="section-heading reveal">
-          <p className="eyebrow">04 / Stack</p>
+          <p className="eyebrow">05 / Stack</p>
           <h2 id="stack-titulo">
             Ferramentas para
             <br />
@@ -154,7 +158,7 @@ export default function Home() {
       <section className="section contact" id="contato" aria-labelledby="contato-titulo">
         <div className="contact-wrap reveal">
           <div>
-            <p className="eyebrow">05 / Contato</p>
+            <p className="eyebrow">06 / Contato</p>
             <h2 id="contato-titulo">
               Tem uma ideia?
               <br />

@@ -74,9 +74,9 @@ export function Projects() {
   const visible = filter === 'Todos' ? others : others.filter((project) => project.kind === filter);
 
   return (
-    <section className="section" id="projetos" aria-labelledby="projetos-titulo">
+    <section className="section section-soft" id="projetos" aria-labelledby="projetos-titulo">
       <div className="section-heading reveal">
-        <p className="eyebrow">02 / Projetos selecionados</p>
+        <p className="eyebrow">03 / Projetos pessoais</p>
         <h2 id="projetos-titulo">
           Ideias que ganharam
           <br />

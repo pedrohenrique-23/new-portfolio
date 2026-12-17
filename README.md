@@ -33,6 +33,7 @@ src/
 ├── components/                  # Header, Projects, Gallery, DeviceFrame...
 ├── content/
 │   ├── projects.ts              # Todos os projetos e cases
+│   ├── stores.ts                # Lojas Shopify
 │   └── profile.ts               # Contatos, trajetória e stack
 └── assets/                      # Imagens otimizadas (WebP)
 public/                          # Currículo e redirecionamento dos links antigos
@@ -50,6 +51,16 @@ scripts/                         # Captura de prints e otimização de imagens
    - `device: 'mobile'` exibe a imagem numa moldura de celular.
 
 A página `/projetos/<slug>/` é criada automaticamente no build.
+
+## Adicionar ou remover uma loja Shopify
+
+1. Adicione a loja em `scripts/capture.mjs` (nome começando com `loja-`) e rode `npm run capture loja-`.
+   O script recusa avisos de cookies e fecha pop-ups antes do print.
+2. Inclua o nome na lista de lojas em `scripts/optimize-images.mjs` e rode `npm run images`.
+3. Adicione a loja em `src/content/stores.ts`. Os campos `caseUrl` (case público da agência) e
+   `contributions` (o que você fez, em tópicos) são opcionais e aparecem no card quando preenchidos.
+
+Para remover, apague o objeto em `stores.ts`; o número de lojas no título e na hero se atualiza sozinho.
 
 ## Deploy
 
