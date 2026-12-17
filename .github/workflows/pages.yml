@@ -16,33 +16,45 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    if: github.ref == 'refs/heads/main'
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run lint
+
+      - name: Build static site
+        run: npm run build
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
 
-      - name: Prepare static site
-        run: |
-          mkdir -p dist
-          cp index.html style.css script.js projects.js projeto.html projeto.js dist/
-          cp -R assets content dist/
-          touch dist/.nojekyll
-
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/
+          path: out/
 
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
