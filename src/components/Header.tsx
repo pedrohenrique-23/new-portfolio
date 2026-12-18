@@ -54,6 +54,16 @@ export function Header() {
         ))}
       </nav>
       <div className="header-actions">
+        <a
+          href={profile.whatsapp}
+          className="icon-button"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Conversar no WhatsApp (abre em nova aba)"
+          title="WhatsApp"
+        >
+          <Icon name="whatsapp" />
+        </a>
         <button
           type="button"
           className="icon-button"
