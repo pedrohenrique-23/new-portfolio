@@ -41,6 +41,8 @@ export type Project = {
   kind: ProjectKind;
   /** Destaques aparecem em tamanho grande na home */
   featured: boolean;
+  /** Cores do painel na home */
+  theme: { background: string; text: string; button: string };
   cover: ProjectImage;
   gallery: ProjectImage[];
   stack: string[];
@@ -61,6 +63,7 @@ export const projects: Project[] = [
       'Front-end de e-commerce para uma marca de moda fitness, com navegação por categorias, catálogo filtrável, página de produto e uma linguagem visual editorial.',
     kind: 'E-commerce',
     featured: true,
+    theme: { background: '#e6d5c7', text: '#2a1218', button: '#7a1f38' },
     cover: { src: aurafitHome, alt: 'Hero da Aura Fit com a chamada "Seu ritmo. Sua presença."' },
     gallery: [
       { src: aurafitHome, alt: 'Página inicial com hero editorial' },
@@ -107,6 +110,7 @@ export const projects: Project[] = [
       'Aplicação de organização pessoal inspirada no bullet journal, com autenticação, dados na nuvem e módulos de tarefas, hábitos, anotações, sono e metas.',
     kind: 'Web App',
     featured: true,
+    theme: { background: '#c8ff2e', text: '#101300', button: '#0b0b0d' },
     cover: { src: mindoraHabitos, alt: 'Tela de hábitos e rotina do Mindora' },
     gallery: [
       { src: mindoraHabitos, alt: 'Acompanhamento de hábitos e rotina' },
@@ -150,6 +154,7 @@ export const projects: Project[] = [
       'Sistema web de PDV e gestão para mercantis e pequenos comércios, em evolução para um SaaS multi-tenant.',
     kind: 'Sistema',
     featured: true,
+    theme: { background: '#0c3b26', text: '#f3fff6', button: '#c8ff2e' },
     cover: { src: mercattoLogin, alt: 'Tela de entrada do Mercatto' },
     gallery: [{ src: mercattoLogin, alt: 'Tela de entrada com apresentação do produto' }],
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'Supabase'],
@@ -185,6 +190,7 @@ export const projects: Project[] = [
       'Landing page para uma marca fictícia de relógios, construída sem framework, com foco em tipografia, ritmo de rolagem e microinterações.',
     kind: 'Landing Page',
     featured: false,
+    theme: { background: '#14120f', text: '#fff', button: '#c9a45c' },
     cover: { src: aurenHome, alt: 'Hero da Auren com relógio escuro e a chamada "Beyond the Ordinary."' },
     gallery: [
       { src: aurenHome, alt: 'Hero com o relógio em destaque' },
@@ -222,6 +228,7 @@ export const projects: Project[] = [
     summary: 'Aplicação para buscar e explorar filmes, com detalhes, sinopses e classificações vindos de uma API externa.',
     kind: 'Web App',
     featured: false,
+    theme: { background: '#1c1c1e', text: '#fff', button: '#e50914' },
     cover: { src: cineReactLogin, alt: 'Tela de login do Cine React' },
     gallery: [{ src: cineReactLogin, alt: 'Tela de login' }],
     stack: ['React', 'JavaScript', 'Tailwind CSS', 'REST API'],
@@ -242,6 +249,7 @@ export const projects: Project[] = [
       'Cardápio interativo para hamburgueria, com carrinho, cálculo de total e envio do pedido direto para o WhatsApp.',
     kind: 'Landing Page',
     featured: false,
+    theme: { background: '#2a1a0c', text: '#fff', button: '#ef4444' },
     cover: { src: devburguerHome, alt: 'Página inicial do Dev Burguer' },
     gallery: [
       { src: devburguerHome, alt: 'Topo com dados da loja e horário de funcionamento' },
@@ -260,8 +268,6 @@ export const projects: Project[] = [
     ],
   },
 ];
-
-export const kinds: ProjectKind[] = ['E-commerce', 'Web App', 'Sistema', 'Landing Page'];
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);

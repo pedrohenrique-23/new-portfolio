@@ -2,15 +2,18 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { profile } from '@/content/profile';
+import { onScrollFrame } from '@/lib/motion';
 
 import { Icon } from './Icon';
 
 const links = [
-  { href: '/#sobre', label: 'Sobre' },
+  { href: '/#inicio', label: 'Início' },
+  { href: '/#sobre', label: 'Sobre mim' },
   { href: '/#lojas', label: 'Lojas Shopify' },
+  { href: '/#stack', label: 'Stack' },
   { href: '/#projetos', label: 'Projetos' },
   { href: '/#trajetoria', label: 'Trajetória' },
   { href: '/#contato', label: 'Contato' },
@@ -18,71 +21,113 @@ const links = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const [light, setLight] = useState(false);
+  const [tone, setTone] = useState<'light' | 'dark'>('light');
   const pathname = usePathname();
+  const nav = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => setLight(document.documentElement.dataset.theme === 'light'), []);
   useEffect(() => setOpen(false), [pathname]);
+
+  // O logo muda de cor conforme a seção que está atrás dele.
+  useEffect(() => {
+    const sections = [...document.querySelectorAll<HTMLElement>('[data-tone]')];
+    let frame = 0;
+    const read = () => {
+      const current = sections.findLast((section) => {
+        const rect = section.getBoundingClientRect();
+        return rect.top <= 42 && rect.bottom > 42;
+      });
+      if (current) setTone(current.dataset.tone as 'light' | 'dark');
+    };
+    // Espera um quadro: as cenas mudam de tamanho no mesmo scroll.
+    const stop = onScrollFrame(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(read);
+    });
+    return () => {
+      stop();
+      cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
+
   useEffect(() => {
     if (!open) return;
-    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && setOpen(false);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setOpen(false);
+      toggle.current?.focus();
+    };
+    const onPointer = (event: PointerEvent) => {
+      if (!nav.current?.contains(event.target as Node)) setOpen(false);
+    };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('pointerdown', onPointer);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('pointerdown', onPointer);
+    };
   }, [open]);
 
-  const toggleTheme = () => {
-    const next = !light;
-    setLight(next);
-    if (next) document.documentElement.dataset.theme = 'light';
-    else delete document.documentElement.dataset.theme;
-    try {
-      localStorage.setItem('portfolio-theme', next ? 'light' : 'dark');
-    } catch {}
-  };
-
   return (
-    <header className="header">
+    <header className="header" data-over={tone}>
       <Link href="/" className="logo" aria-label={`${profile.name}, início`}>
-        <span aria-hidden="true">PS</span>
-        <b>{profile.name}</b>
+        ps<i aria-hidden="true" />
       </Link>
-      <nav className={`navbar${open ? ' is-open' : ''}`} id="navegacao" aria-label="Navegação principal">
-        {links.map((link) => (
-          <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
-            {link.label}
-          </Link>
-        ))}
-      </nav>
-      <div className="header-actions">
-        <a
-          href={profile.whatsapp}
-          className="icon-button"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Conversar no WhatsApp (abre em nova aba)"
-          title="WhatsApp"
-        >
-          <Icon name="whatsapp" />
-        </a>
+
+      <div className="nav" ref={nav}>
         <button
+          ref={toggle}
           type="button"
-          className="icon-button"
-          onClick={toggleTheme}
-          aria-label={light ? 'Ativar tema escuro' : 'Ativar tema claro'}
-        >
-          <Icon name={light ? 'moon' : 'sun'} />
-        </button>
-        <button
-          type="button"
-          className="icon-button menu-toggle"
-          onClick={() => setOpen((value) => !value)}
+          className="pill pill-menu"
           aria-expanded={open}
           aria-controls="navegacao"
-          aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+          onClick={() => setOpen((value) => !value)}
         >
-          <Icon name={open ? 'close' : 'menu'} />
+          <span className="roll" data-on={open || undefined}>
+            <span aria-hidden={open}>Menu</span>
+            <span aria-hidden={!open}>Fechar</span>
+          </span>
+          <i aria-hidden="true" />
         </button>
+        <Link href="/#contato" className="pill pill-contact">
+          Contato
+          <i aria-hidden="true">
+            <Icon name="arrowRight" size={15} />
+            <Icon name="arrowRight" size={15} />
+          </i>
+        </Link>
+
+        <nav className="menu" id="navegacao" aria-label="Navegação principal" data-open={open || undefined} inert={!open}>
+          <ul>
+            {links.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} onClick={() => setOpen(false)}>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="menu-social mono">
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+              <Icon name="linkedin" size={12} /> LinkedIn ↗
+            </a>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer">
+              <Icon name="github" size={13} /> GitHub ↗
+            </a>
+          </p>
+        </nav>
       </div>
+
+      <a
+        href={profile.whatsapp}
+        className="round"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Conversar no WhatsApp (abre em nova aba)"
+        title="WhatsApp"
+      >
+        <Icon name="whatsapp" />
+      </a>
     </header>
   );
 }

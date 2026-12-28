@@ -3,27 +3,33 @@
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
-/** Anima a entrada de elementos com a classe .reveal quando entram na tela. */
+import { motionEnabled } from '@/lib/motion';
+
+/** Marca com data-in os elementos .reveal e [data-reveal] que entram na tela. */
 export function RevealObserver() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const elements = document.querySelectorAll<HTMLElement>('.reveal:not(.is-visible)');
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      elements.forEach((element) => element.classList.add('is-visible'));
-      return;
-    }
+    if (!motionEnabled()) return;
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
+          entry.target.setAttribute('data-in', '');
           observer.unobserve(entry.target);
         }),
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+      { threshold: 0.1, rootMargin: '0px 0px -8% 0px' },
     );
-    elements.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    document.querySelectorAll('.reveal:not([data-in]), [data-reveal]:not([data-in])').forEach((element) => observer.observe(element));
+
+    // O desfoque do pé da tela sai de cena quando o fim da página aparece.
+    const end = new IntersectionObserver(([entry]) => document.body.toggleAttribute('data-end', entry.isIntersecting));
+    const bar = document.querySelector('.footer-bar');
+    if (bar) end.observe(bar);
+    return () => {
+      observer.disconnect();
+      end.disconnect();
+    };
   }, [pathname]);
 
   return null;

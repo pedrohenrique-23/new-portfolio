@@ -1,10 +1,18 @@
 import Image from 'next/image';
 
-import { Icon } from '@/components/Icon';
-import { Projects } from '@/components/Projects';
-import { Stores } from '@/components/Stores';
 import portrait from '@/assets/profile.webp';
-import { experience, profile, stack } from '@/content/profile';
+import { CodeWindow } from '@/components/CodeWindow';
+import { ContactForm } from '@/components/ContactForm';
+import { ExpandScene } from '@/components/ExpandScene';
+import { HeroOrbit } from '@/components/HeroOrbit';
+import { Icon } from '@/components/Icon';
+import { ProjectPanels } from '@/components/ProjectPanels';
+import { ProjectRows } from '@/components/ProjectRows';
+import { Scribble } from '@/components/Scribble';
+import { StackTabs } from '@/components/StackTabs';
+import { StoreWheel } from '@/components/StoreWheel';
+import { Words } from '@/components/Words';
+import { experience, profile } from '@/content/profile';
 import { projects } from '@/content/projects';
 import { stores } from '@/content/stores';
 import { asset } from '@/lib/site';
@@ -12,171 +20,189 @@ import { asset } from '@/lib/site';
 const pad = (value: number) => String(value).padStart(2, '0');
 
 export default function Home() {
+  const [first, last] = profile.name.split(' ');
+
   return (
     <>
-      <section className="hero" aria-labelledby="hero-titulo">
-        <div className="hero-copy">
-          <p className="hero-status">
-            <span className="status-dot" aria-hidden="true" /> Disponível para oportunidades
-          </p>
-          <p className="hero-intro">Olá, eu sou</p>
-          <h1 id="hero-titulo">
-            Pedro<span>.</span>
-          </h1>
-          <p className="hero-role">
-            {profile.role} <span>{profile.focus.join(' · ')}</span>
-          </p>
-          <p className="hero-description">
-            Construo interfaces modernas, rápidas e acessíveis, do primeiro componente à loja que vende.
-          </p>
-          <div className="hero-actions">
-            <a className="button button-primary" href="#projetos">
-              Ver projetos <Icon name="arrowDown" />
-            </a>
-            <a className="button button-ghost" href={asset(profile.resume)} download>
-              Baixar currículo <Icon name="download" />
-            </a>
-          </div>
-          <ul className="socials" aria-label="Redes e contato">
-            <li>
-              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <Icon name="linkedin" />
-              </a>
-            </li>
-            <li>
-              <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                <Icon name="github" />
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${profile.email}`} aria-label="Enviar e-mail">
-                <Icon name="mail" />
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div className="hero-visual">
-          <div className="hero-glow" aria-hidden="true" />
-          <Image src={portrait} alt="Foto de Pedro Silva" priority sizes="(max-width: 900px) 80vw, 40vw" />
-        </div>
-        <dl className="hero-proof">
-          <div>
-            <dt>{pad(stores.length)}</dt>
-            <dd>Lojas Shopify em que trabalhei</dd>
-          </div>
-          <div>
-            <dt>{pad(projects.length)}</dt>
-            <dd>Projetos pessoais publicados</dd>
-          </div>
-          <div>
-            <dt>03</dt>
-            <dd>Formações em tecnologia</dd>
-          </div>
-        </dl>
-      </section>
-
-      <section className="section section-soft" id="sobre" aria-labelledby="sobre-titulo">
-        <div className="about-grid">
-          <div className="section-heading reveal">
-            <p className="eyebrow">01 / Sobre mim</p>
-            <h2 id="sobre-titulo">
-              Construo com código,
+      <div className="opening">
+        <section className="hero" id="inicio" aria-labelledby="hero-titulo" data-tone="light">
+          <HeroOrbit />
+          <div className="hero-copy">
+            <h1 id="hero-titulo">
+              <span className="hero-line">{first}</span>{' '}
+              <span className="hero-line">
+                {last}
+                <Scribble />
+              </span>
+            </h1>
+            <p className="mono hero-role">
+              {profile.role}
               <br />
-              <em>penso como usuário.</em>
-            </h2>
-          </div>
-          <div className="about-text reveal">
-            <p>
-              Sou desenvolvedor front-end e gosto de transformar problemas complexos em interfaces simples, eficientes e
-              acessíveis. Trabalho principalmente com <strong>React, Next.js, TypeScript e JavaScript</strong>.
+              {profile.focus.join(' + ')}
             </p>
-            <p>
-              Hoje sou <strong>estagiário de front-end em uma agência especializada em Shopify</strong>, onde desenvolvo e
-              personalizo lojas. Essa vivência ampliou meu olhar para performance, conversão, responsividade e os detalhes
-              que fazem uma loja vender melhor.
-            </p>
-            <p>
-              Antes da tecnologia, fui supervisor de telemarketing. Foi ali que aprendi a me comunicar com clareza, liderar
-              e resolver problemas com calma.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <Stores />
-
-      <Projects />
-
-      <section className="section" id="trajetoria" aria-labelledby="trajetoria-titulo">
-        <div className="split">
-          <div className="section-heading reveal">
-            <p className="eyebrow">04 / Trajetória</p>
-            <h2 id="trajetoria-titulo">
-              Experiência
-              <br />
-              <em>e formação.</em>
-            </h2>
-          </div>
-          <ol className="timeline reveal">
-            {experience.map((item) => (
-              <li key={item.title}>
-                <span className="timeline-period">{item.period}</span>
-                <div>
-                  <h3>{item.title}</h3>
-                  <p className="timeline-place">{item.place}</p>
-                  <p>{item.text}</p>
-                </div>
+            <ul className="hero-links mono">
+              <li>
+                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                  <Icon name="linkedin" size={12} /> LinkedIn ↗
+                </a>
               </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="section section-soft" id="stack" aria-labelledby="stack-titulo">
-        <div className="section-heading reveal">
-          <p className="eyebrow">05 / Stack</p>
-          <h2 id="stack-titulo">
-            Ferramentas para
-            <br />
-            <em>fazer acontecer.</em>
-          </h2>
-        </div>
-        <div className="stack-grid reveal">
-          {stack.map((group) => (
-            <div key={group.group} className="stack-group">
-              <h3>{group.group}</h3>
-              <ul>
-                {group.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="section contact" id="contato" aria-labelledby="contato-titulo">
-        <div className="contact-wrap reveal">
-          <div>
-            <p className="eyebrow">06 / Contato</p>
-            <h2 id="contato-titulo">
-              Tem uma ideia?
+              <li>
+                <a href={profile.github} target="_blank" rel="noopener noreferrer">
+                  <Icon name="github" size={14} /> GitHub ↗
+                </a>
+              </li>
+              <li>
+                <a href={asset(profile.resume)} download>
+                  <Icon name="download" size={14} /> Currículo
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div className="hero-side mono">
+            <p>
+              <i className="status-dot" aria-hidden="true" /> Disponível para
               <br />
-              <em>Vamos tirar do papel.</em>
+              oportunidades
+            </p>
+            <a href="#sobre">Desliza ↓</a>
+          </div>
+        </section>
+
+        <section className="manifesto" aria-labelledby="manifesto-titulo" data-tone="dark">
+          <span className="tone-lead" data-tone="dark" />
+          <span className="anchor anchor-open" id="sobre" />
+          <ExpandScene
+            className="expand-manifesto"
+            title={
+              <h2 id="manifesto-titulo" className="display">
+                <span className="expand-line is-first">
+                  <Words text="Construo" /> <span data-slot />
+                </span>{' '}
+                <span className="expand-line">
+                  <Words text="com código," start={1} />
+                </span>{' '}
+                <span className="expand-line">
+                  <Words text="penso como" start={3} />
+                </span>{' '}
+                <span className="expand-line">
+                  <Words text="usuário" start={5} />
+                  <span className="word dot">.</span>
+                </span>
+              </h2>
+            }
+            media={
+              <div className="portrait-scene">
+                <Image src={portrait} alt="" sizes="100vw" />
+              </div>
+            }
+          >
+            <div className="about">
+              <h2 className="title rise">Sobre mim</h2>
+              <p className="rise">
+                Sou desenvolvedor front-end e gosto de transformar problemas complexos em interfaces simples, eficientes e
+                acessíveis. Trabalho principalmente com React, Next.js, TypeScript e JavaScript.
+              </p>
+              <p className="rise">
+                Hoje sou estagiário em uma agência especializada em Shopify, onde desenvolvo e personalizo lojas com atenção a
+                performance, conversão e aos detalhes que fazem uma loja vender melhor.
+              </p>
+              <dl className="numbers rise">
+                <div>
+                  <dt>lojas Shopify</dt>
+                  <dd>{pad(stores.length)}</dd>
+                </div>
+                <div>
+                  <dt>projetos no ar</dt>
+                  <dd>{pad(projects.length)}</dd>
+                </div>
+                <div>
+                  <dt>formações</dt>
+                  <dd>03</dd>
+                </div>
+              </dl>
+            </div>
+          </ExpandScene>
+        </section>
+      </div>
+
+      <section className="stores" id="lojas" aria-labelledby="lojas-titulo" data-tone="dark">
+        <div className="stores-head margin">
+          <h2 id="lojas-titulo" className="display" data-reveal>
+            <Words text={`${stores.length} lojas Shopify`} />
+          </h2>
+          <div className="reveal">
+            <p>
+              Como front-end em uma agência especializada em Shopify, desenvolvo e personalizo temas em Liquid para marcas
+              brasileiras, sempre junto com o time.
+            </p>
+            <p className="mono">Os cases são publicados pela agência e mostram resultados do time como um todo.</p>
+          </div>
+        </div>
+        <StoreWheel />
+      </section>
+
+      <section className="sheet stack" id="stack" aria-labelledby="stack-titulo" data-tone="light">
+        <ExpandScene
+          className="expand-stack"
+          title={
+            <h2 id="stack-titulo" className="title">
+              <span className="expand-left">
+                <Words text="Minha" />
+              </span>{' '}
+              <span data-slot />{' '}
+              <span className="expand-right">
+                <Words text="stack" start={1} />
+              </span>
             </h2>
-            <p>Estou aberto a conversar sobre oportunidades, projetos e experiências digitais.</p>
-          </div>
-          <div className="contact-actions">
-            <a href={`mailto:${profile.email}`} className="button button-primary">
-              Enviar e-mail <Icon name="mail" />
-            </a>
-            <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="button button-ghost">
-              Falar pelo WhatsApp <Icon name="whatsapp" />
-            </a>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="button button-ghost">
-              LinkedIn <Icon name="linkedin" />
-            </a>
-          </div>
+          }
+          media={<CodeWindow />}
+        >
+          <StackTabs />
+        </ExpandScene>
+      </section>
+
+      <section className="sheet projects" id="projetos" aria-labelledby="projetos-titulo" data-tone="light">
+        <div className="projects-head margin">
+          <h2 id="projetos-titulo" className="display" data-reveal>
+            <Words text="Projetos" />
+          </h2>
+          <p className="reveal">Ideias minhas, do rascunho ao deploy. Cada case conta o contexto, a solução e o que aprendi.</p>
+        </div>
+        <ProjectPanels />
+        <div className="more margin">
+          <h3 className="title reveal">Mais projetos</h3>
+          <ProjectRows />
+        </div>
+      </section>
+
+      <section className="journey margin" id="trajetoria" aria-labelledby="trajetoria-titulo" data-tone="light">
+        <h2 id="trajetoria-titulo" className="title" data-reveal>
+          <Words text="De onde eu venho" />
+        </h2>
+        <ol className="rows">
+          {experience.map((item, index) => (
+            <li key={item.title} className="reveal">
+              <div>
+                <span className="row-index mono">{index + 1}</span>
+                <h3 className="row-title">{item.title}</h3>
+                <div className="row-text">
+                  <span className="mono">
+                    {item.period} · {item.place}
+                  </span>
+                  {item.text}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="contact" id="contato" aria-labelledby="contato-titulo" data-tone="dark">
+        <div className="contact-grid margin">
+          <h2 id="contato-titulo" data-reveal>
+            <Words text="Tem uma ideia? Vamos tirar do papel." />
+          </h2>
+          <ContactForm />
         </div>
       </section>
     </>

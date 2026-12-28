@@ -45,8 +45,8 @@ export const experience = [
 ];
 
 export const stack = [
-  { group: 'Front-end', items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML', 'CSS'] },
-  { group: 'Estilo e UI', items: ['Tailwind CSS', 'shadcn/ui', 'Design responsivo', 'Acessibilidade'] },
-  { group: 'E-commerce', items: ['Shopify', 'Liquid', 'Otimização de conversão'] },
-  { group: 'Dados e ferramentas', items: ['Supabase', 'PostgreSQL', 'Git', 'Vercel'] },
+  { group: 'Front-end', text: 'Interfaces em componentes, tipadas e fáceis de manter, do layout à integração com APIs.', items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML', 'CSS'] },
+  { group: 'Estilo e UI', text: 'Telas que funcionam em qualquer tamanho, com atenção a contraste, teclado e leitor de tela.', items: ['Tailwind CSS', 'shadcn/ui', 'Design responsivo', 'Acessibilidade'] },
+  { group: 'E-commerce', text: 'Temas Shopify desenvolvidos e personalizados no dia a dia da agência, com foco em performance e conversão.', items: ['Shopify', 'Liquid', 'Otimização de conversão'] },
+  { group: 'Dados e ferramentas', text: 'Autenticação, banco de dados e deploy para levar um projeto pessoal até o ar.', items: ['Supabase', 'PostgreSQL', 'Git', 'Vercel'] },
 ];

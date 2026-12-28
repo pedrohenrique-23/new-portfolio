@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { DeviceFrame } from '@/components/DeviceFrame';
 import { Gallery } from '@/components/Gallery';
 import { Icon } from '@/components/Icon';
 import { ProjectLinks } from '@/components/ProjectLinks';
+import { Words } from '@/components/Words';
 import { getProject, projects } from '@/content/projects';
 import { siteUrl } from '@/lib/site';
 
@@ -43,16 +44,15 @@ export default async function ProjectPage({ params }: Props) {
   const next = projects[(index + 1) % projects.length];
 
   return (
-    <article className="case">
-      <header className="case-hero">
-        <Link href="/#projetos" className="back-link">
-          <Icon name="arrowLeft" /> Todos os projetos
+    <article className="case" data-tone="light">
+      <header className="case-hero margin">
+        <Link href="/#projetos" className="back-link mono">
+          <Icon name="arrowLeft" size={14} /> Todos os projetos
         </Link>
-        <p className="eyebrow">{project.kind}</p>
-        <h1>{project.title}</h1>
-        <p className="case-summary">{project.summary}</p>
-        <ProjectLinks project={project} size="lg" />
-        <dl className="case-meta">
+        <h1 className="display" data-reveal>
+          <Words text={project.title} />
+        </h1>
+        <dl className="case-meta mono">
           <div>
             <dt>Tipo</dt>
             <dd>{project.kind}</dd>
@@ -68,77 +68,72 @@ export default async function ProjectPage({ params }: Props) {
             </div>
           )}
         </dl>
+        <div className="case-cover">
+          <Image src={project.cover.src} alt={project.cover.alt} sizes="92vw" priority />
+        </div>
       </header>
 
-      <div className="case-cover">
-        <DeviceFrame image={project.cover} url={project.liveUrl} sizes="(max-width: 1200px) 92vw, 1200px" priority />
-      </div>
-
-      <section className="case-section case-story">
+      <section className="case-story margin" aria-labelledby="resumo">
         <div className="reveal">
-          <p className="eyebrow">Contexto</p>
-          <p className="case-lead">{project.context}</p>
+          <h2 id="resumo">{project.summary}</h2>
+          <ProjectLinks project={project} />
         </div>
         <div className="reveal">
-          <p className="eyebrow">Solução</p>
-          <p className="case-lead">{project.solution}</p>
+          <h3 className="mono">Contexto</h3>
+          <p>{project.context}</p>
+          <h3 className="mono">Solução</h3>
+          <p>{project.solution}</p>
         </div>
       </section>
 
-      <section className="case-section" aria-labelledby="destaques">
-        <div className="section-heading reveal">
-          <p className="eyebrow">Destaques técnicos</p>
-          <h2 id="destaques">
-            O que vale
-            <br />
-            <em>olhar de perto.</em>
-          </h2>
-        </div>
-        <ol className="highlights reveal">
+      <section className="margin case-block" aria-labelledby="destaques">
+        <h2 id="destaques" className="title" data-reveal>
+          <Words text="Olhando de perto" />
+        </h2>
+        <ol className="rows">
           {project.highlights.map((item, position) => (
-            <li key={item.title}>
-              <span>{String(position + 1).padStart(2, '0')}</span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
+            <li key={item.title} className="reveal">
+              <div>
+                <span className="row-index mono">{position + 1}</span>
+                <h3 className="row-title">{item.title}</h3>
+                <p className="row-text">{item.text}</p>
+              </div>
             </li>
           ))}
         </ol>
       </section>
 
       {project.gallery.length > 1 && (
-        <section className="case-section section-soft" aria-labelledby="galeria">
-          <div className="section-heading reveal">
-            <p className="eyebrow">Galeria · {String(project.gallery.length).padStart(2, '0')} telas</p>
-            <h2 id="galeria">
-              Veja o projeto
-              <br />
-              <em>por dentro.</em>
-            </h2>
-          </div>
+        <section className="margin case-block" aria-labelledby="galeria">
+          <h2 id="galeria" className="title" data-reveal>
+            <Words text="Por dentro" />
+          </h2>
           <Gallery images={project.gallery} title={project.title} url={project.liveUrl} />
         </section>
       )}
 
       {project.learnings && (
-        <section className="case-section case-learnings reveal" aria-labelledby="aprendizados">
-          <p className="eyebrow" id="aprendizados">
-            Aprendizados
-          </p>
+        <section className="margin case-block case-learnings" aria-labelledby="aprendizados">
+          <h2 id="aprendizados" className="mono">
+            O que aprendi
+          </h2>
           <ul>
             {project.learnings.map((item) => (
-              <li key={item}>{item}</li>
+              <li key={item} className="reveal">
+                {item}
+              </li>
             ))}
           </ul>
         </section>
       )}
 
-      <nav className="case-next" aria-label="Próximo projeto">
-        <Link href={`/projetos/${next.slug}/`}>
-          <span className="eyebrow">Próximo projeto</span>
-          <strong>
-            {next.title} <Icon name="arrowRight" size={28} />
-          </strong>
-          <span>{next.tagline}</span>
+      <nav className="case-next margin" aria-label="Próximo projeto">
+        <Link href={`/projetos/${next.slug}/`} data-label={next.title}>
+          <span>
+            <span className="mono">Próximo projeto</span>
+            <strong className="title">{next.title}</strong>
+          </span>
+          <Image src={next.cover.src} alt="" sizes="(max-width: 700px) 92vw, 32vw" />
         </Link>
       </nav>
     </article>

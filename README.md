@@ -29,8 +29,9 @@ src/
 │   ├── projetos/[slug]/page.tsx # Página de case (uma por projeto, gerada no build)
 │   ├── layout.tsx               # Fontes, metadados, header e footer
 │   ├── sitemap.ts
-│   └── globals.css              # Estilos e tokens de tema (escuro e claro)
-├── components/                  # Header, Projects, Gallery, DeviceFrame...
+│   └── globals.css              # Estilos, tokens e animações (tudo sob a classe .motion)
+├── components/                  # Cenas da home (HeroOrbit, ExpandScene, StoreWheel, ProjectPanels) e peças de apoio
+├── lib/motion.ts                # Utilitários das animações presas ao scroll
 ├── content/
 │   ├── projects.ts              # Todos os projetos e cases
 │   ├── stores.ts                # Lojas Shopify
@@ -46,7 +47,8 @@ scripts/                         # Captura de prints e otimização de imagens
    Prints feitos à mão podem ir em `assets/Projects/`.
 2. Registre as imagens em `scripts/optimize-images.mjs` e rode `npm run images`.
 3. Importe as imagens e adicione um objeto em `src/content/projects.ts`.
-   - `featured: true` coloca o projeto entre os destaques da home.
+   - `featured: true` coloca o projeto nos painéis de tela cheia da home; os demais entram na lista "Mais projetos".
+   - `theme` define as cores do painel (fundo, texto e botão).
    - A ordem do array define a ordem no site.
    - `device: 'mobile'` exibe a imagem numa moldura de celular.
 
@@ -57,10 +59,16 @@ A página `/projetos/<slug>/` é criada automaticamente no build.
 1. Adicione a loja em `scripts/capture.mjs` (nome começando com `loja-`) e rode `npm run capture loja-`.
    O script recusa avisos de cookies e fecha pop-ups antes do print.
 2. Inclua o nome na lista de lojas em `scripts/optimize-images.mjs` e rode `npm run images`.
-3. Adicione a loja em `src/content/stores.ts`. Os campos `caseUrl` (case público da agência) e
-   `contributions` (o que você fez, em tópicos) são opcionais e aparecem no card quando preenchidos.
+3. Adicione a loja em `src/content/stores.ts`, com a cor da luz de fundo em `color`. Os campos `caseUrl`
+   (case público da agência) e `contribution` (o que você fez, numa frase) são opcionais.
 
-Para remover, apague o objeto em `stores.ts`; o número de lojas no título e na hero se atualiza sozinho.
+Para remover, apague o objeto em `stores.ts`; o número de lojas no título e no "Sobre mim" se atualiza sozinho.
+
+## Animações
+
+A rolagem suave usa [Lenis](https://github.com/darkroomengineering/lenis); as cenas são CSS + `src/lib/motion.ts`.
+A classe `.motion` no `<html>` só existe com JavaScript ativo e sem "reduzir movimento" no sistema.
+Sem ela, a página vira uma versão estática com o mesmo conteúdo.
 
 ## Deploy
 

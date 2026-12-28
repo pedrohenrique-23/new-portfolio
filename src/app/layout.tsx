@@ -1,17 +1,17 @@
 import type { Metadata, Viewport } from 'next';
-import { DM_Mono, Manrope } from 'next/font/google';
+import { Geist_Mono, Inter_Tight } from 'next/font/google';
 
-import { CursorFollower } from '@/components/CursorFollower';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { RevealObserver } from '@/components/RevealObserver';
+import { SmoothScroll } from '@/components/SmoothScroll';
 import { profile } from '@/content/profile';
 import { siteOrigin, siteUrl } from '@/lib/site';
 
 import './globals.css';
 
-const manrope = Manrope({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
-const dmMono = DM_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
+const interTight = Inter_Tight({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
 const description =
   'Portfólio de Pedro Silva, desenvolvedor front-end. Interfaces modernas e acessíveis com React, Next.js, TypeScript e Shopify.';
@@ -33,20 +33,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#101113' },
-    { media: '(prefers-color-scheme: light)', color: '#f4f3ef' },
-  ],
+  themeColor: '#0b0b0d',
 };
 
-// Aplica o tema salvo antes da primeira pintura para evitar o "piscar" de cores.
-const themeScript = `try{var t=localStorage.getItem('portfolio-theme');if(t==='light')document.documentElement.dataset.theme='light'}catch(e){}document.documentElement.classList.add('js')`;
+// As animações só entram com JavaScript ativo e sem "reduzir movimento" no sistema.
+const motionScript = `if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${manrope.variable} ${dmMono.variable}`} suppressHydrationWarning>
+    <html lang="pt-BR" className={`${interTight.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: motionScript }} />
       </head>
       <body>
         <a className="skip-link" href="#conteudo">
@@ -55,8 +52,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="conteudo">{children}</main>
         <Footer />
+        <div className="bottom-blur" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
         <RevealObserver />
-        <CursorFollower />
+        <SmoothScroll />
       </body>
     </html>
   );
